@@ -56,6 +56,16 @@ typedef struct dynas_string_arr
 	size_t capacity;
 	bool alloc_failure;
 } dynas_string_arr;
+/**
+  Dynamic array holding generic pointers.
+*/
+typedef struct dynas_void_arr
+{
+	void **data;
+	size_t size;
+	size_t capacity;
+	bool alloc_failure;
+} dynas_void_arr;
 
 /**
   Initializes the given dynamic array.
@@ -94,11 +104,31 @@ typedef struct dynas_string_arr
   Frees a dynamic array's data.
 
   @note This macro expects a pointer to the dynamic array.
+
+  If the array is holding strings, use dynas_free_strarr(...)
+  instead.
 */
 #define dynas_free(dynamic_array) \
 	do { \
 		(dynamic_array)->size = 0; \
-		(dynamic_array)->capacity = 10; \
+		(dynamic_array)->capacity = 0; \
+		free((dynamic_array)->data); \
+		(dynamic_array)->data = NULL; \
+		(dynamic_array)->alloc_failure = false; \
+	} while(0)
+
+/**
+  Frees a dynamic array's data.
+
+  @note This macro is targeted towards dynamic
+  arrays that hold strings.
+*/
+#define dynas_free_strarr(dynamic_array) \
+	do { \
+		for(size_t i = 0; i < (dynamic_array)->size; ++i) \
+			free((dynamic_array)->data[i]); \
+		(dynamic_array)->size = 0; \
+		(dynamic_array)->capacity = 0; \
 		free((dynamic_array)->data); \
 		(dynamic_array)->data = NULL; \
 		(dynamic_array)->alloc_failure = false; \
@@ -130,7 +160,7 @@ typedef struct dynas_string_arr
 		{ \
 			if((dynamic_array)->capacity <= SIZE_MAX / 2) \
 			{ \
-				size_t new_cap = (dynamic_array)->capacity * 2; \
+				size_t new_cap = (dynamic_array)->capacity ? (dynamic_array)->capacity * 2 : 10; \
 				if(new_cap > SIZE_MAX / sizeof(*(dynamic_array)->data)) \
 				{ \
 					(dynamic_array)->alloc_failure = true; \
@@ -156,6 +186,8 @@ typedef struct dynas_string_arr
   @note This macro expects a pointer to the dynamic array.
 
   @note The dynamic array will auto-expand if necessary.
+
+  If using a string array, use dynas_add_strarr(...).
 */
 #define dynas_add(dynamic_array, item) \
 	do { \
@@ -167,45 +199,23 @@ typedef struct dynas_string_arr
 	} while(0)
 
 /**
-  Adds multiple items to a dynamic array.
-
-  @note This macro expects a pointer to the dynamic array.
-
-  @note The 2nd argument must be the type of elements
-  the array stores. For example, for an integer
-  array, the arguments would look like this:
-  (int_arr, 1, 2, 3, 4, ...).
-*/
-#define dynas_add_n(dynamic_array, ...) \
-	do { \
-		__typeof__(*((dynamic_array)->data)) dynas_args[] = { __VA_ARGS__ }; \
-		int dynas_args_len = sizeof dynas_args / sizeof(__typeof__(*((dynamic_array)->data))); \
-		for(size_t i = 0; i < dynas_args_len; ++i) \
-			dynas_add(dynamic_array, dynas_args[i]); \
-	} while(0)
-
-/**
-  Quickly adds multiple chars to a char array by using
-  strings instead of individual chars.
-
-  If you were to add multiple chars to a char array,
-  it would look like this:
-  dynas_add_n(&char_arr, 'H', 'e', 'l', 'l', 'o', '!');
-
-  This macro makes it easier to add multiple chars
-  to a char array by taking in a string instead.
-  The macro then adds each char in the input string
-  automatically. This means you can instead do:
-  dynas_add_chars(&char_arr, "Hello!");
+  Adds a string to a dynamic array.
 
   @note This macro expects a pointer to the dynamic array.
 */
-#define dynas_add_chars(dynamic_array, str) \
+#define dynas_add_strarr(dynamic_array, str) \
 	do { \
-		for(size_t i = 0; i < strlen((str)); ++i) \
+		dynas_expand(dynamic_array); \
+		if((dynamic_array)->alloc_failure) \
+			break; \
+		char *s = strdup((str)); \
+		if(!s) \
 		{ \
-			dynas_add(dynamic_array, *((str) + i)); \
+			(dynamic_array)->alloc_failure = true; \
+			break; \
 		} \
+		(dynamic_array)->data[(dynamic_array)->size] = s; \
+		(dynamic_array)->size++; \
 	} while(0)
 
 /**
@@ -223,6 +233,8 @@ typedef struct dynas_string_arr
 
   @important The order of arguments should be:
   dynamic_array, index, item.
+
+  For string arrays, use dynas_insert_strarr(...).
 */
 #define dynas_insert(dynamic_array, idx, item) \
 	do { \
@@ -231,6 +243,30 @@ typedef struct dynas_string_arr
 			break; \
 		memmove((dynamic_array)->data + (idx) + 1, (dynamic_array)->data + (idx), ((dynamic_array)->size - (idx)) * sizeof(*(dynamic_array)->data)); \
 		(dynamic_array)->data[(idx)] = (item); \
+		(dynamic_array)->size++; \
+	} while(0)
+
+/**
+  Inserts a string into a dynamic array at a given index.
+  After insertions, the string will be at the exact index given.
+
+  @note This macro expects a pointer to the dynamic array.
+
+  @see dynas_insert(dynamic_array, idx, item)
+*/
+#define dynas_insert_strarr(dynamic_array, idx, str) \
+	do { \
+		dynas_expand(dynamic_array); \
+		if((dynamic_array)->alloc_failure) \
+			break; \
+		memmove((dynamic_array)->data + (idx) + 1, (dynamic_array)->data + (idx), ((dynamic_array)->size - (idx)) * sizeof(*(dynamic_array)->data)); \
+		char *s = strdup(str); \
+		if(!s) \
+		{ \
+			(dynamic_array)->alloc_failure = true; \
+			break; \
+		} \
+		(dynamic_array)->data[(idx)] = s; \
 		(dynamic_array)->size++; \
 	} while(0)
 
@@ -253,6 +289,24 @@ typedef struct dynas_string_arr
 	} while(0)
 
 /**
+  Sets a specific string at a specific index in a dynamic array.
+
+  @note This macro expects a pointer to the dynamic array.
+
+  @see dynas_set(dynamic_array, idx, item)
+*/
+#define dynas_set_strarr(dynamic_array, idx, str) \
+	do { \
+		char *s = strdup(str); \
+		if(!s) \
+		{ \
+			(dynamic_array)->alloc_failure = true; \
+			break; \
+		} \
+		(dynamic_array)->data[(idx)] = s; \
+	} while(0)
+
+/**
   Replaces a specific item at a specific index in a dynamic array.
 
   @note This macro expects a pointer to the dynamic array.
@@ -266,6 +320,19 @@ typedef struct dynas_string_arr
 	do { \
 		dynas_remove_at(dynamic_array, idx); \
 		dynas_insert(dynamic_array, idx, item); \
+	} while(0)
+
+/**
+  Replaces a specific string at a specific index in a dynamic array.
+
+  @note This macro expects a pointer to the dynamic array.
+
+  @see dynas_replace_at(dynamic_array, idx, item)
+*/
+#define dynas_replace_at_strarr(dynamic_array, idx, str) \
+	do { \
+		dynas_remove_at_strarr(dynamic_array, idx); \
+		dynas_insert_strarr(dynamic_array, idx, str); \
 	} while(0)
 
 /**
@@ -311,13 +378,13 @@ typedef struct dynas_string_arr
   not replaced. If 'result' is not -1, it will be equal
   to the index the string was found at.
 */
-#define dynas_replace_str_result(dynamic_array, target_str, new_str, result) \
+#define dynas_replace_strarr_result(dynamic_array, target_str, new_str, result) \
 	do { \
 		int dynas_item_idx = -1; \
-		dynas_find_str(dynamic_array, target_str, dynas_item_idx); \
+		dynas_find_strarr(dynamic_array, target_str, dynas_item_idx); \
 		if(dynas_item_idx != -1) \
 		{ \
-			dynas_replace_at(dynamic_array, dynas_item_idx, new_str); \
+			dynas_replace_at_strarr(dynamic_array, dynas_item_idx, new_str); \
 		} \
 		(result) = dynas_item_idx; \
 	} while(0)
@@ -350,10 +417,10 @@ typedef struct dynas_string_arr
   if it's found. Due to this, this macro will only ever
   replace the first occurrence of the given string.
 */
-#define dynas_replace_str(dynamic_array, target_str, new_str) \
+#define dynas_replace_strarr(dynamic_array, target_str, new_str) \
 	do { \
 		int dynas_item_idx = -1; \
-		dynas_replace_str_result(dynamic_array, target_str, new_str, dynas_item_idx); \
+		dynas_replace_strarr_result(dynamic_array, target_str, new_str, dynas_item_idx); \
 	} while(0)
 
 /**
@@ -368,6 +435,20 @@ typedef struct dynas_string_arr
 */
 #define dynas_remove_at(dynamic_array, idx) \
 	do { \
+		memmove((dynamic_array)->data + (idx), (dynamic_array)->data + (idx) + 1, ((dynamic_array)->size - (idx) - 1) * sizeof(*(dynamic_array)->data)); \
+		(dynamic_array)->size--; \
+	} while(0)
+
+/**
+  Removes a string from a dynamic array at a given index.
+
+  @note This macro expects a pointer to the dynamic array.
+
+  @see dynas_remove_at(dynamic_array, idx)
+*/
+#define dynas_remove_at_strarr(dynamic_array, idx) \
+	do { \
+		free(dynas_get(dynamic_array, idx)); \
 		memmove((dynamic_array)->data + (idx), (dynamic_array)->data + (idx) + 1, ((dynamic_array)->size - (idx) - 1) * sizeof(*(dynamic_array)->data)); \
 		(dynamic_array)->size--; \
 	} while(0)
@@ -417,10 +498,10 @@ typedef struct dynas_string_arr
   not removed. If 'result' is not -1, it will be equal
   to the index the string was found at before it was removed.
 */
-#define dynas_remove_str_result(dynamic_array, str, result) \
+#define dynas_remove_strarr_result(dynamic_array, str, result) \
 	do { \
 		int dynas_item_idx = -1; \
-		dynas_find_str(dynamic_array, str, dynas_item_idx); \
+		dynas_find_strarr(dynamic_array, str, dynas_item_idx); \
 		if(dynas_item_idx != -1) \
 		{ \
 			dynas_remove_at(dynamic_array, dynas_item_idx); \
@@ -458,12 +539,12 @@ typedef struct dynas_string_arr
   if it's found. Due to this, this macro
   will only ever remove the first occurrence
   of the given string. To see whether or not the
-  string was removed, use dynas_remove_str_result(...).
+  string was removed, use dynas_remove_strarr_result(...).
 */
-#define dynas_remove_str(dynamic_array, str) \
+#define dynas_remove_strarr(dynamic_array, str) \
 	do { \
 		int dynas_item_dx = -1; \
-		dynas_remove_str_result(dynamic_array, str, dynas_item_idx); \
+		dynas_remove_strarr_result(dynamic_array, str, dynas_item_idx); \
 	} while(0)
 
 /**
@@ -499,7 +580,7 @@ typedef struct dynas_string_arr
   If 'result' is -1, the string was not found. If 'result'
   is not -1, it is equal to the index the string was found at.
 */
-#define dynas_find_str(dynamic_array, str, result) \
+#define dynas_find_strarr(dynamic_array, str, result) \
 	do { \
 		(result) = -1; \
 		for(size_t i = 0; i < (dynamic_array)->size; ++i) \
@@ -522,6 +603,25 @@ typedef struct dynas_string_arr
 	do { \
 		for(size_t i = 0; i < (dynamic_array)->size; ++i) \
 		{ \
+			(dynamic_array)->data[i] = 0; \
+		} \
+		(dynamic_array)->size = 0; \
+	} while(0)
+
+/**
+  Clears the given dynamic array. Clearing the array results
+  in its size being 0.
+
+  @note This macro expects a pointer to the dynamic array.
+
+  When using a string array, using dynas_clear_strarr(...)
+  will also free the strings already stored in the array.
+*/
+#define dynas_clear_strarr(dynamic_array) \
+	do { \
+		for(size_t i = 0; i < (dynamic_array)->size; ++i) \
+		{ \
+			free((dynamic_array)->data[i]); \
 			(dynamic_array)->data[i] = 0; \
 		} \
 		(dynamic_array)->size = 0; \
