@@ -297,6 +297,7 @@ typedef struct dynas_void_arr
 */
 #define dynas_set_strarr(dynamic_array, idx, str) \
 	do { \
+		dynas_remove_strarr(dynamic_array, str); \
 		char *s = strdup(str); \
 		if(!s) \
 		{ \
