@@ -1,4 +1,5 @@
-#pragma once
+#ifndef DYNAMIC_ARRAY_SPELLBOOK_H
+#define DYNAMIC_ARRAY_SPELLBOOK_H
 
 #include <stdlib.h>
 #include <string.h>
@@ -76,8 +77,10 @@ typedef struct dynas_void_arr
   3 fields:
 
   - A pointer representing the array, called 'data.'
-  - A size_t called 'size.' This is the array's current size.
-  - A size_t called 'capacity.' This is the max size of the array.
+  - A size_t called 'size.' This is the array's current size in bytes.
+  - A size_t called 'capacity.' This is the max size of the array in bytes.
+  - A bool called 'alloc_failure.' This determines when the array
+	has failed to allocate memory.
 
   When a dynamic array is initialized, its size is 0, its capacity
   starts out at 10, and its data is automatically allocated for you.
@@ -150,9 +153,6 @@ typedef struct dynas_void_arr
   array if necessary.
 
   @note This macro expects a pointer to the dynamic array.
-
-  @important If the reallocation fails, the 'data' pointer
-  in the given array will be equal to NULL.
 */
 #define dynas_expand(dynamic_array) \
 	do { \
@@ -181,6 +181,26 @@ typedef struct dynas_void_arr
 	} while(0)
 
 /**
+  This macro determines if the given dynamic array
+  needs to expand based on a minimum size.
+
+  @note This macro expects a pointer to the dynamic array.
+*/
+#define dynas_ensure_size(dynamic_array, min_size) \
+	do { \
+		if((dynamic_array)->capacity >= (min_size)) \
+			break; \
+		__typeof__((dynamic_array)->data) ptr = realloc((dynamic_array)->data, min_size); \
+		if(ptr) \
+		{ \
+			(dynamic_array)->capacity = min_size; \
+			(dynamic_array)->data = ptr; \
+		} \
+		else \
+			(dynamic_array)->alloc_failure = true; \
+	} while(0)
+
+/**
   Adds an item to a dynamic array.
 
   @note This macro expects a pointer to the dynamic array.
@@ -196,6 +216,29 @@ typedef struct dynas_void_arr
 			break; \
 		(dynamic_array)->data[(dynamic_array)->size] = (item); \
 		(dynamic_array)->size++; \
+	} while(0)
+
+/**
+  Adds multiple characters to a char array (string).
+
+  @note This macro expects a pointer to a dynas_char_arr
+  or a similar string-like structure.
+
+  @note The dynamic array will auto-expand if necessary.
+
+  @see dynas_char_arr
+*/
+#define dynas_add_chars(dynamic_array, str) \
+	do { \
+		size_t str_len = strlen((str)); \
+		dynas_ensure_size(dynamic_array, str_len + 1); \
+		if((dynamic_array)->alloc_failure) \
+			break; \
+		for(size_t i = 0; i < str_len; ++i) \
+		{ \
+			(dynamic_array)->data[(dyanmic_array)->size] = *((str) + i); \
+			(dynamic_array)->size++; \
+		} \
 	} while(0)
 
 /**
@@ -656,3 +699,15 @@ typedef struct dynas_void_arr
 		memmove((result_dynamic_array)->data, (target_dynamic_array)->data + (start_idx), dynas_ptr_range_bytes); \
 		(result_dynamic_array)->size += dynas_ptr_range; \
 	} while(0)
+
+/**
+  Obtains the length of a char array (string).
+
+  @note This macro expects a pointer to a dynas_char_arr
+  or a similar string-like structure.
+
+  @see dynas_char_arr
+*/
+#define dynas_strlen(dynamic_array) strlen((dynamic_array)->data)
+
+#endif // DYNAMIC_ARRAY_SPELLBOOK_H

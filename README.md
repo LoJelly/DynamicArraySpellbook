@@ -9,5 +9,6 @@ this library does all of that for you, and you can focus on the more important a
 
 - Generic macros
 - Adding/removing/inserting/replacing elements within a dynamic array
+- Specific macros for character arrays (strings).
 
 To view the library's documentation, click <a href="docs/html" target="_blank">here</a>.

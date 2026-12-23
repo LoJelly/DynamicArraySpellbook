@@ -113,7 +113,9 @@ Macros</h2></td></tr>
 <tr class="memitem:a680d5d6b4296f37ccb7f84bc749df01b" id="r_a680d5d6b4296f37ccb7f84bc749df01b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a680d5d6b4296f37ccb7f84bc749df01b">dynas_free_strarr</a>(dynamic_array)</td></tr>
 <tr class="memitem:a3900d99fde403f4fca80bb88c46622ac" id="r_a3900d99fde403f4fca80bb88c46622ac"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3900d99fde403f4fca80bb88c46622ac">dynas_get</a>(dynamic_array,  idx)</td></tr>
 <tr class="memitem:aa603e6f374fe71cd5761ea2607c3fa16" id="r_aa603e6f374fe71cd5761ea2607c3fa16"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa603e6f374fe71cd5761ea2607c3fa16">dynas_expand</a>(dynamic_array)</td></tr>
+<tr class="memitem:a634922683189361f9b3cf953dcda14c0" id="r_a634922683189361f9b3cf953dcda14c0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a634922683189361f9b3cf953dcda14c0">dynas_ensure_size</a>(dynamic_array,  min_size)</td></tr>
 <tr class="memitem:a1350542964458a22409727c02a9a740c" id="r_a1350542964458a22409727c02a9a740c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1350542964458a22409727c02a9a740c">dynas_add</a>(dynamic_array,  item)</td></tr>
+<tr class="memitem:a3f5f0872a56512953c86eaefd409d195" id="r_a3f5f0872a56512953c86eaefd409d195"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f5f0872a56512953c86eaefd409d195">dynas_add_chars</a>(dynamic_array,  str)</td></tr>
 <tr class="memitem:a73e161c13bbc7e8e4bcd502fb28d5ebc" id="r_a73e161c13bbc7e8e4bcd502fb28d5ebc"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a73e161c13bbc7e8e4bcd502fb28d5ebc">dynas_add_strarr</a>(dynamic_array,  str)</td></tr>
 <tr class="memitem:ae9c04cef161f478e7074984097e26407" id="r_ae9c04cef161f478e7074984097e26407"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae9c04cef161f478e7074984097e26407">dynas_insert</a>(dynamic_array,  idx,  item)</td></tr>
 <tr class="memitem:a9972b18b3e4e60d138c607e32757ed51" id="r_a9972b18b3e4e60d138c607e32757ed51"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9972b18b3e4e60d138c607e32757ed51">dynas_insert_strarr</a>(dynamic_array,  idx,  str)</td></tr>
@@ -136,6 +138,7 @@ Macros</h2></td></tr>
 <tr class="memitem:a328ad659cd45d14beaea385041b67af0" id="r_a328ad659cd45d14beaea385041b67af0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a328ad659cd45d14beaea385041b67af0">dynas_clear</a>(dynamic_array)</td></tr>
 <tr class="memitem:abb47da0274620b53a28266c06976079f" id="r_abb47da0274620b53a28266c06976079f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb47da0274620b53a28266c06976079f">dynas_clear_strarr</a>(dynamic_array)</td></tr>
 <tr class="memitem:acb124792ae37dbe5ef388d75b13436a0" id="r_acb124792ae37dbe5ef388d75b13436a0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acb124792ae37dbe5ef388d75b13436a0">dynas_get_sub_arr</a>(target_dynamic_array,  start_idx,  end_idx,  result_dynamic_array)</td></tr>
+<tr class="memitem:ae3e023fcc2903e188c6f0badf7d9e0ca" id="r_ae3e023fcc2903e188c6f0badf7d9e0ca"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae3e023fcc2903e188c6f0badf7d9e0ca">dynas_strlen</a>(dynamic_array)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
@@ -178,15 +181,66 @@ Typedefs</h2></td></tr>
 The dynamic array will auto-expand if necessary.</dd></dl>
 <p>If using a string array, use <a class="el" href="#a73e161c13bbc7e8e4bcd502fb28d5ebc">dynas_add_strarr(...)</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00192">192</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  192</span><span class="preprocessor">#define dynas_add(dynamic_array, item) \</span></div>
-<div class="line"><span class="lineno">  193</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  194</span><span class="preprocessor">        dynas_expand(dynamic_array); \</span></div>
-<div class="line"><span class="lineno">  195</span><span class="preprocessor">        if((dynamic_array)-&gt;alloc_failure) \</span></div>
-<div class="line"><span class="lineno">  196</span><span class="preprocessor">            break; \</span></div>
-<div class="line"><span class="lineno">  197</span><span class="preprocessor">        (dynamic_array)-&gt;data[(dynamic_array)-&gt;size] = (item); \</span></div>
-<div class="line"><span class="lineno">  198</span><span class="preprocessor">        (dynamic_array)-&gt;size++; \</span></div>
-<div class="line"><span class="lineno">  199</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00212">212</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  212</span><span class="preprocessor">#define dynas_add(dynamic_array, item) \</span></div>
+<div class="line"><span class="lineno">  213</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  214</span><span class="preprocessor">        dynas_expand(dynamic_array); \</span></div>
+<div class="line"><span class="lineno">  215</span><span class="preprocessor">        if((dynamic_array)-&gt;alloc_failure) \</span></div>
+<div class="line"><span class="lineno">  216</span><span class="preprocessor">            break; \</span></div>
+<div class="line"><span class="lineno">  217</span><span class="preprocessor">        (dynamic_array)-&gt;data[(dynamic_array)-&gt;size] = (item); \</span></div>
+<div class="line"><span class="lineno">  218</span><span class="preprocessor">        (dynamic_array)-&gt;size++; \</span></div>
+<div class="line"><span class="lineno">  219</span><span class="preprocessor">    } while(0)</span></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a3f5f0872a56512953c86eaefd409d195" name="a3f5f0872a56512953c86eaefd409d195"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f5f0872a56512953c86eaefd409d195">&#9670;&#160;</a></span>dynas_add_chars</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define dynas_add_chars</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>dynamic_array</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>str</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">do</span> { \</div>
+<div class="line">        <span class="keywordtype">size_t</span> str_len = strlen((str)); \</div>
+<div class="line">        dynas_ensure_size(dynamic_array, str_len + 1); \</div>
+<div class="line">        if((dynamic_array)-&gt;alloc_failure) \</div>
+<div class="line">            <span class="keywordflow">break</span>; \</div>
+<div class="line">        for(<span class="keywordtype">size_t</span> i = 0; i &lt; str_len; ++i) \</div>
+<div class="line">        { \</div>
+<div class="line">            (dynamic_array)-&gt;data[(dyanmic_array)-&gt;size] = *((str) + i); \</div>
+<div class="line">            (dynamic_array)-&gt;size++; \</div>
+<div class="line">        } \</div>
+<div class="line">    } <span class="keywordflow">while</span>(0)</div>
+</div><!-- fragment --><p>Adds multiple characters to a char array (string).</p>
+<dl class="section note"><dt>Note</dt><dd>This macro expects a pointer to a <a class="el" href="../../d6/de7/structdynas__char__arr.html">dynas_char_arr</a> or a similar string-like structure.</dd>
+<dd>
+The dynamic array will auto-expand if necessary.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="../../d6/de7/structdynas__char__arr.html">dynas_char_arr</a> </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00231">231</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  231</span><span class="preprocessor">#define dynas_add_chars(dynamic_array, str) \</span></div>
+<div class="line"><span class="lineno">  232</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  233</span><span class="preprocessor">        size_t str_len = strlen((str)); \</span></div>
+<div class="line"><span class="lineno">  234</span><span class="preprocessor">        dynas_ensure_size(dynamic_array, str_len + 1); \</span></div>
+<div class="line"><span class="lineno">  235</span><span class="preprocessor">        if((dynamic_array)-&gt;alloc_failure) \</span></div>
+<div class="line"><span class="lineno">  236</span><span class="preprocessor">            break; \</span></div>
+<div class="line"><span class="lineno">  237</span><span class="preprocessor">        for(size_t i = 0; i &lt; str_len; ++i) \</span></div>
+<div class="line"><span class="lineno">  238</span><span class="preprocessor">        { \</span></div>
+<div class="line"><span class="lineno">  239</span><span class="preprocessor">            (dynamic_array)-&gt;data[(dyanmic_array)-&gt;size] = *((str) + i); \</span></div>
+<div class="line"><span class="lineno">  240</span><span class="preprocessor">            (dynamic_array)-&gt;size++; \</span></div>
+<div class="line"><span class="lineno">  241</span><span class="preprocessor">        } \</span></div>
+<div class="line"><span class="lineno">  242</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -224,21 +278,21 @@ The dynamic array will auto-expand if necessary.</dd></dl>
 </div><!-- fragment --><p>Adds a string to a dynamic array.</p>
 <dl class="section note"><dt>Note</dt><dd>This macro expects a pointer to the dynamic array. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00206">206</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  206</span><span class="preprocessor">#define dynas_add_strarr(dynamic_array, str) \</span></div>
-<div class="line"><span class="lineno">  207</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  208</span><span class="preprocessor">        dynas_expand(dynamic_array); \</span></div>
-<div class="line"><span class="lineno">  209</span><span class="preprocessor">        if((dynamic_array)-&gt;alloc_failure) \</span></div>
-<div class="line"><span class="lineno">  210</span><span class="preprocessor">            break; \</span></div>
-<div class="line"><span class="lineno">  211</span><span class="preprocessor">        char *s = strdup((str)); \</span></div>
-<div class="line"><span class="lineno">  212</span><span class="preprocessor">        if(!s) \</span></div>
-<div class="line"><span class="lineno">  213</span><span class="preprocessor">        { \</span></div>
-<div class="line"><span class="lineno">  214</span><span class="preprocessor">            (dynamic_array)-&gt;alloc_failure = true; \</span></div>
-<div class="line"><span class="lineno">  215</span><span class="preprocessor">            break; \</span></div>
-<div class="line"><span class="lineno">  216</span><span class="preprocessor">        } \</span></div>
-<div class="line"><span class="lineno">  217</span><span class="preprocessor">        (dynamic_array)-&gt;data[(dynamic_array)-&gt;size] = s; \</span></div>
-<div class="line"><span class="lineno">  218</span><span class="preprocessor">        (dynamic_array)-&gt;size++; \</span></div>
-<div class="line"><span class="lineno">  219</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00249">249</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  249</span><span class="preprocessor">#define dynas_add_strarr(dynamic_array, str) \</span></div>
+<div class="line"><span class="lineno">  250</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  251</span><span class="preprocessor">        dynas_expand(dynamic_array); \</span></div>
+<div class="line"><span class="lineno">  252</span><span class="preprocessor">        if((dynamic_array)-&gt;alloc_failure) \</span></div>
+<div class="line"><span class="lineno">  253</span><span class="preprocessor">            break; \</span></div>
+<div class="line"><span class="lineno">  254</span><span class="preprocessor">        char *s = strdup((str)); \</span></div>
+<div class="line"><span class="lineno">  255</span><span class="preprocessor">        if(!s) \</span></div>
+<div class="line"><span class="lineno">  256</span><span class="preprocessor">        { \</span></div>
+<div class="line"><span class="lineno">  257</span><span class="preprocessor">            (dynamic_array)-&gt;alloc_failure = true; \</span></div>
+<div class="line"><span class="lineno">  258</span><span class="preprocessor">            break; \</span></div>
+<div class="line"><span class="lineno">  259</span><span class="preprocessor">        } \</span></div>
+<div class="line"><span class="lineno">  260</span><span class="preprocessor">        (dynamic_array)-&gt;data[(dynamic_array)-&gt;size] = s; \</span></div>
+<div class="line"><span class="lineno">  261</span><span class="preprocessor">        (dynamic_array)-&gt;size++; \</span></div>
+<div class="line"><span class="lineno">  262</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -266,15 +320,15 @@ The dynamic array will auto-expand if necessary.</dd></dl>
 </div><!-- fragment --><p>Clears the given dynamic array. Clearing the array results in its size being 0.</p>
 <dl class="section note"><dt>Note</dt><dd>This macro expects a pointer to the dynamic array. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00603">603</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  603</span><span class="preprocessor">#define dynas_clear(dynamic_array) \</span></div>
-<div class="line"><span class="lineno">  604</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  605</span><span class="preprocessor">        for(size_t i = 0; i &lt; (dynamic_array)-&gt;size; ++i) \</span></div>
-<div class="line"><span class="lineno">  606</span><span class="preprocessor">        { \</span></div>
-<div class="line"><span class="lineno">  607</span><span class="preprocessor">            (dynamic_array)-&gt;data[i] = 0; \</span></div>
-<div class="line"><span class="lineno">  608</span><span class="preprocessor">        } \</span></div>
-<div class="line"><span class="lineno">  609</span><span class="preprocessor">        (dynamic_array)-&gt;size = 0; \</span></div>
-<div class="line"><span class="lineno">  610</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00646">646</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  646</span><span class="preprocessor">#define dynas_clear(dynamic_array) \</span></div>
+<div class="line"><span class="lineno">  647</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  648</span><span class="preprocessor">        for(size_t i = 0; i &lt; (dynamic_array)-&gt;size; ++i) \</span></div>
+<div class="line"><span class="lineno">  649</span><span class="preprocessor">        { \</span></div>
+<div class="line"><span class="lineno">  650</span><span class="preprocessor">            (dynamic_array)-&gt;data[i] = 0; \</span></div>
+<div class="line"><span class="lineno">  651</span><span class="preprocessor">        } \</span></div>
+<div class="line"><span class="lineno">  652</span><span class="preprocessor">        (dynamic_array)-&gt;size = 0; \</span></div>
+<div class="line"><span class="lineno">  653</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -304,16 +358,66 @@ The dynamic array will auto-expand if necessary.</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>This macro expects a pointer to the dynamic array.</dd></dl>
 <p>When using a string array, using <a class="el" href="#abb47da0274620b53a28266c06976079f">dynas_clear_strarr(...)</a> will also free the strings already stored in the array. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00621">621</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  621</span><span class="preprocessor">#define dynas_clear_strarr(dynamic_array) \</span></div>
-<div class="line"><span class="lineno">  622</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  623</span><span class="preprocessor">        for(size_t i = 0; i &lt; (dynamic_array)-&gt;size; ++i) \</span></div>
-<div class="line"><span class="lineno">  624</span><span class="preprocessor">        { \</span></div>
-<div class="line"><span class="lineno">  625</span><span class="preprocessor">            free((dynamic_array)-&gt;data[i]); \</span></div>
-<div class="line"><span class="lineno">  626</span><span class="preprocessor">            (dynamic_array)-&gt;data[i] = 0; \</span></div>
-<div class="line"><span class="lineno">  627</span><span class="preprocessor">        } \</span></div>
-<div class="line"><span class="lineno">  628</span><span class="preprocessor">        (dynamic_array)-&gt;size = 0; \</span></div>
-<div class="line"><span class="lineno">  629</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00664">664</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  664</span><span class="preprocessor">#define dynas_clear_strarr(dynamic_array) \</span></div>
+<div class="line"><span class="lineno">  665</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  666</span><span class="preprocessor">        for(size_t i = 0; i &lt; (dynamic_array)-&gt;size; ++i) \</span></div>
+<div class="line"><span class="lineno">  667</span><span class="preprocessor">        { \</span></div>
+<div class="line"><span class="lineno">  668</span><span class="preprocessor">            free((dynamic_array)-&gt;data[i]); \</span></div>
+<div class="line"><span class="lineno">  669</span><span class="preprocessor">            (dynamic_array)-&gt;data[i] = 0; \</span></div>
+<div class="line"><span class="lineno">  670</span><span class="preprocessor">        } \</span></div>
+<div class="line"><span class="lineno">  671</span><span class="preprocessor">        (dynamic_array)-&gt;size = 0; \</span></div>
+<div class="line"><span class="lineno">  672</span><span class="preprocessor">    } while(0)</span></div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a634922683189361f9b3cf953dcda14c0" name="a634922683189361f9b3cf953dcda14c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a634922683189361f9b3cf953dcda14c0">&#9670;&#160;</a></span>dynas_ensure_size</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define dynas_ensure_size</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>dynamic_array</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>min_size</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">    <span class="keywordflow">do</span> { \</div>
+<div class="line">        if((dynamic_array)-&gt;capacity &gt;= (min_size)) \</div>
+<div class="line">            <span class="keywordflow">break</span>; \</div>
+<div class="line">        __typeof__((dynamic_array)-&gt;data) ptr = realloc((dynamic_array)-&gt;data, min_size); \</div>
+<div class="line">        if(ptr) \</div>
+<div class="line">        { \</div>
+<div class="line">            (dynamic_array)-&gt;capacity = min_size; \</div>
+<div class="line">            (dynamic_array)-&gt;data = ptr; \</div>
+<div class="line">        } \</div>
+<div class="line">        <span class="keywordflow">else</span> \</div>
+<div class="line">            (dynamic_array)-&gt;alloc_failure = <span class="keyword">true</span>; \</div>
+<div class="line">    } <span class="keywordflow">while</span>(0)</div>
+</div><!-- fragment --><p>This macro determines if the given dynamic array needs to expand based on a minimum size.</p>
+<dl class="section note"><dt>Note</dt><dd>This macro expects a pointer to the dynamic array. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00189">189</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  189</span><span class="preprocessor">#define dynas_ensure_size(dynamic_array, min_size) \</span></div>
+<div class="line"><span class="lineno">  190</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  191</span><span class="preprocessor">        if((dynamic_array)-&gt;capacity &gt;= (min_size)) \</span></div>
+<div class="line"><span class="lineno">  192</span><span class="preprocessor">            break; \</span></div>
+<div class="line"><span class="lineno">  193</span><span class="preprocessor">        __typeof__((dynamic_array)-&gt;data) ptr = realloc((dynamic_array)-&gt;data, min_size); \</span></div>
+<div class="line"><span class="lineno">  194</span><span class="preprocessor">        if(ptr) \</span></div>
+<div class="line"><span class="lineno">  195</span><span class="preprocessor">        { \</span></div>
+<div class="line"><span class="lineno">  196</span><span class="preprocessor">            (dynamic_array)-&gt;capacity = min_size; \</span></div>
+<div class="line"><span class="lineno">  197</span><span class="preprocessor">            (dynamic_array)-&gt;data = ptr; \</span></div>
+<div class="line"><span class="lineno">  198</span><span class="preprocessor">        } \</span></div>
+<div class="line"><span class="lineno">  199</span><span class="preprocessor">        else \</span></div>
+<div class="line"><span class="lineno">  200</span><span class="preprocessor">            (dynamic_array)-&gt;alloc_failure = true; \</span></div>
+<div class="line"><span class="lineno">  201</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -356,8 +460,7 @@ The dynamic array will auto-expand if necessary.</dd></dl>
 <div class="line">        } \</div>
 <div class="line">    } <span class="keywordflow">while</span>(0)</div>
 </div><!-- fragment --><p>This macro determines if the given dynamic array needs to expand, and it will automatically expand the array if necessary.</p>
-<dl class="section note"><dt>Note</dt><dd>This macro expects a pointer to the dynamic array.</dd></dl>
-<dl class="section important"><dt>Important</dt><dd>If the reallocation fails, the 'data' pointer in the given array will be equal to NULL. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>This macro expects a pointer to the dynamic array. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00157">157</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
 <div class="fragment"><div class="line"><span class="lineno">  157</span><span class="preprocessor">#define dynas_expand(dynamic_array) \</span></div>
@@ -427,19 +530,19 @@ The dynamic array will auto-expand if necessary.</dd></dl>
 <dd>
 The 3rd argument should be a signed integer value indicating whether or not the item was found in the array. If 'result' is -1, the item was not found. If 'result' is not -1, it is equal to the index the item was found at. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00561">561</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  561</span><span class="preprocessor">#define dynas_find_item(dynamic_array, item, result) \</span></div>
-<div class="line"><span class="lineno">  562</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  563</span><span class="preprocessor">        (result) = -1; \</span></div>
-<div class="line"><span class="lineno">  564</span><span class="preprocessor">        for(size_t i = 0; i &lt; (dynamic_array)-&gt;size; ++i) \</span></div>
-<div class="line"><span class="lineno">  565</span><span class="preprocessor">        { \</span></div>
-<div class="line"><span class="lineno">  566</span><span class="preprocessor">            if((dynamic_array)-&gt;data[i] == (item)) \</span></div>
-<div class="line"><span class="lineno">  567</span><span class="preprocessor">            { \</span></div>
-<div class="line"><span class="lineno">  568</span><span class="preprocessor">                (result) = i; \</span></div>
-<div class="line"><span class="lineno">  569</span><span class="preprocessor">                break; \</span></div>
-<div class="line"><span class="lineno">  570</span><span class="preprocessor">            } \</span></div>
-<div class="line"><span class="lineno">  571</span><span class="preprocessor">        } \</span></div>
-<div class="line"><span class="lineno">  572</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00604">604</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  604</span><span class="preprocessor">#define dynas_find_item(dynamic_array, item, result) \</span></div>
+<div class="line"><span class="lineno">  605</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  606</span><span class="preprocessor">        (result) = -1; \</span></div>
+<div class="line"><span class="lineno">  607</span><span class="preprocessor">        for(size_t i = 0; i &lt; (dynamic_array)-&gt;size; ++i) \</span></div>
+<div class="line"><span class="lineno">  608</span><span class="preprocessor">        { \</span></div>
+<div class="line"><span class="lineno">  609</span><span class="preprocessor">            if((dynamic_array)-&gt;data[i] == (item)) \</span></div>
+<div class="line"><span class="lineno">  610</span><span class="preprocessor">            { \</span></div>
+<div class="line"><span class="lineno">  611</span><span class="preprocessor">                (result) = i; \</span></div>
+<div class="line"><span class="lineno">  612</span><span class="preprocessor">                break; \</span></div>
+<div class="line"><span class="lineno">  613</span><span class="preprocessor">            } \</span></div>
+<div class="line"><span class="lineno">  614</span><span class="preprocessor">        } \</span></div>
+<div class="line"><span class="lineno">  615</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -482,19 +585,19 @@ The 3rd argument should be a signed integer value indicating whether or not the 
 <dd>
 The 3rd argument should be a signed integer value indicating whether or not the string was found in the array. If 'result' is -1, the string was not found. If 'result' is not -1, it is equal to the index the string was found at. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00584">584</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  584</span><span class="preprocessor">#define dynas_find_strarr(dynamic_array, str, result) \</span></div>
-<div class="line"><span class="lineno">  585</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  586</span><span class="preprocessor">        (result) = -1; \</span></div>
-<div class="line"><span class="lineno">  587</span><span class="preprocessor">        for(size_t i = 0; i &lt; (dynamic_array)-&gt;size; ++i) \</span></div>
-<div class="line"><span class="lineno">  588</span><span class="preprocessor">        { \</span></div>
-<div class="line"><span class="lineno">  589</span><span class="preprocessor">            if(strcmp(str, (dynamic_array)-&gt;data[i]) == 0) \</span></div>
-<div class="line"><span class="lineno">  590</span><span class="preprocessor">            { \</span></div>
-<div class="line"><span class="lineno">  591</span><span class="preprocessor">                (result) = i; \</span></div>
-<div class="line"><span class="lineno">  592</span><span class="preprocessor">                break; \</span></div>
-<div class="line"><span class="lineno">  593</span><span class="preprocessor">            } \</span></div>
-<div class="line"><span class="lineno">  594</span><span class="preprocessor">        } \</span></div>
-<div class="line"><span class="lineno">  595</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00627">627</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  627</span><span class="preprocessor">#define dynas_find_strarr(dynamic_array, str, result) \</span></div>
+<div class="line"><span class="lineno">  628</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  629</span><span class="preprocessor">        (result) = -1; \</span></div>
+<div class="line"><span class="lineno">  630</span><span class="preprocessor">        for(size_t i = 0; i &lt; (dynamic_array)-&gt;size; ++i) \</span></div>
+<div class="line"><span class="lineno">  631</span><span class="preprocessor">        { \</span></div>
+<div class="line"><span class="lineno">  632</span><span class="preprocessor">            if(strcmp(str, (dynamic_array)-&gt;data[i]) == 0) \</span></div>
+<div class="line"><span class="lineno">  633</span><span class="preprocessor">            { \</span></div>
+<div class="line"><span class="lineno">  634</span><span class="preprocessor">                (result) = i; \</span></div>
+<div class="line"><span class="lineno">  635</span><span class="preprocessor">                break; \</span></div>
+<div class="line"><span class="lineno">  636</span><span class="preprocessor">            } \</span></div>
+<div class="line"><span class="lineno">  637</span><span class="preprocessor">        } \</span></div>
+<div class="line"><span class="lineno">  638</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -523,15 +626,15 @@ The 3rd argument should be a signed integer value indicating whether or not the 
 <dl class="section note"><dt>Note</dt><dd>This macro expects a pointer to the dynamic array.</dd></dl>
 <p>If the array is holding strings, use <a class="el" href="#a680d5d6b4296f37ccb7f84bc749df01b">dynas_free_strarr(...)</a> instead. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00111">111</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  111</span><span class="preprocessor">#define dynas_free(dynamic_array) \</span></div>
-<div class="line"><span class="lineno">  112</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  113</span><span class="preprocessor">        (dynamic_array)-&gt;size = 0; \</span></div>
-<div class="line"><span class="lineno">  114</span><span class="preprocessor">        (dynamic_array)-&gt;capacity = 0; \</span></div>
-<div class="line"><span class="lineno">  115</span><span class="preprocessor">        free((dynamic_array)-&gt;data); \</span></div>
-<div class="line"><span class="lineno">  116</span><span class="preprocessor">        (dynamic_array)-&gt;data = NULL; \</span></div>
-<div class="line"><span class="lineno">  117</span><span class="preprocessor">        (dynamic_array)-&gt;alloc_failure = false; \</span></div>
-<div class="line"><span class="lineno">  118</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00114">114</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  114</span><span class="preprocessor">#define dynas_free(dynamic_array) \</span></div>
+<div class="line"><span class="lineno">  115</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  116</span><span class="preprocessor">        (dynamic_array)-&gt;size = 0; \</span></div>
+<div class="line"><span class="lineno">  117</span><span class="preprocessor">        (dynamic_array)-&gt;capacity = 0; \</span></div>
+<div class="line"><span class="lineno">  118</span><span class="preprocessor">        free((dynamic_array)-&gt;data); \</span></div>
+<div class="line"><span class="lineno">  119</span><span class="preprocessor">        (dynamic_array)-&gt;data = NULL; \</span></div>
+<div class="line"><span class="lineno">  120</span><span class="preprocessor">        (dynamic_array)-&gt;alloc_failure = false; \</span></div>
+<div class="line"><span class="lineno">  121</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -561,17 +664,17 @@ The 3rd argument should be a signed integer value indicating whether or not the 
 </div><!-- fragment --><p>Frees a dynamic array's data.</p>
 <dl class="section note"><dt>Note</dt><dd>This macro is targeted towards dynamic arrays that hold strings. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00126">126</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  126</span><span class="preprocessor">#define dynas_free_strarr(dynamic_array) \</span></div>
-<div class="line"><span class="lineno">  127</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  128</span><span class="preprocessor">        for(size_t i = 0; i &lt; (dynamic_array)-&gt;size; ++i) \</span></div>
-<div class="line"><span class="lineno">  129</span><span class="preprocessor">            free((dynamic_array)-&gt;data[i]); \</span></div>
-<div class="line"><span class="lineno">  130</span><span class="preprocessor">        (dynamic_array)-&gt;size = 0; \</span></div>
-<div class="line"><span class="lineno">  131</span><span class="preprocessor">        (dynamic_array)-&gt;capacity = 0; \</span></div>
-<div class="line"><span class="lineno">  132</span><span class="preprocessor">        free((dynamic_array)-&gt;data); \</span></div>
-<div class="line"><span class="lineno">  133</span><span class="preprocessor">        (dynamic_array)-&gt;data = NULL; \</span></div>
-<div class="line"><span class="lineno">  134</span><span class="preprocessor">        (dynamic_array)-&gt;alloc_failure = false; \</span></div>
-<div class="line"><span class="lineno">  135</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00129">129</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  129</span><span class="preprocessor">#define dynas_free_strarr(dynamic_array) \</span></div>
+<div class="line"><span class="lineno">  130</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  131</span><span class="preprocessor">        for(size_t i = 0; i &lt; (dynamic_array)-&gt;size; ++i) \</span></div>
+<div class="line"><span class="lineno">  132</span><span class="preprocessor">            free((dynamic_array)-&gt;data[i]); \</span></div>
+<div class="line"><span class="lineno">  133</span><span class="preprocessor">        (dynamic_array)-&gt;size = 0; \</span></div>
+<div class="line"><span class="lineno">  134</span><span class="preprocessor">        (dynamic_array)-&gt;capacity = 0; \</span></div>
+<div class="line"><span class="lineno">  135</span><span class="preprocessor">        free((dynamic_array)-&gt;data); \</span></div>
+<div class="line"><span class="lineno">  136</span><span class="preprocessor">        (dynamic_array)-&gt;data = NULL; \</span></div>
+<div class="line"><span class="lineno">  137</span><span class="preprocessor">        (dynamic_array)-&gt;alloc_failure = false; \</span></div>
+<div class="line"><span class="lineno">  138</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -598,7 +701,7 @@ The 3rd argument should be a signed integer value indicating whether or not the 
 <dl class="section note"><dt>Note</dt><dd>This macro expects a pointer to the dynamic array.</dd></dl>
 <p>Make sure the index is valid before calling this macro, as it does not validate the index. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00145">145</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00148">148</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
 
 </div>
 </div>
@@ -645,14 +748,14 @@ This macro does not validate the size of the array or the index given, so make s
 <dd>
 This macro expects the resulting dynamic array to be initialized but empty. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00652">652</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  652</span><span class="preprocessor">#define dynas_get_sub_arr(target_dynamic_array, start_idx, end_idx, result_dynamic_array) \</span></div>
-<div class="line"><span class="lineno">  653</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  654</span><span class="preprocessor">        size_t dynas_ptr_range = (end_idx) - (start_idx); \</span></div>
-<div class="line"><span class="lineno">  655</span><span class="preprocessor">        size_t dynas_ptr_range_bytes = dynas_ptr_range * sizeof(*((target_dynamic_array)-&gt;data)); \</span></div>
-<div class="line"><span class="lineno">  656</span><span class="preprocessor">        memmove((result_dynamic_array)-&gt;data, (target_dynamic_array)-&gt;data + (start_idx), dynas_ptr_range_bytes); \</span></div>
-<div class="line"><span class="lineno">  657</span><span class="preprocessor">        (result_dynamic_array)-&gt;size += dynas_ptr_range; \</span></div>
-<div class="line"><span class="lineno">  658</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00695">695</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  695</span><span class="preprocessor">#define dynas_get_sub_arr(target_dynamic_array, start_idx, end_idx, result_dynamic_array) \</span></div>
+<div class="line"><span class="lineno">  696</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  697</span><span class="preprocessor">        size_t dynas_ptr_range = (end_idx) - (start_idx); \</span></div>
+<div class="line"><span class="lineno">  698</span><span class="preprocessor">        size_t dynas_ptr_range_bytes = dynas_ptr_range * sizeof(*((target_dynamic_array)-&gt;data)); \</span></div>
+<div class="line"><span class="lineno">  699</span><span class="preprocessor">        memmove((result_dynamic_array)-&gt;data, (target_dynamic_array)-&gt;data + (start_idx), dynas_ptr_range_bytes); \</span></div>
+<div class="line"><span class="lineno">  700</span><span class="preprocessor">        (result_dynamic_array)-&gt;size += dynas_ptr_range; \</span></div>
+<div class="line"><span class="lineno">  701</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -688,27 +791,28 @@ This macro expects the resulting dynamic array to be initialized but empty. </dd
 <p>The given dynamic array must have at least 3 fields:</p>
 <ul>
 <li>A pointer representing the array, called 'data.'</li>
-<li>A size_t called 'size.' This is the array's current size.</li>
-<li>A size_t called 'capacity.' This is the max size of the array.</li>
+<li>A size_t called 'size.' This is the array's current size in bytes.</li>
+<li>A size_t called 'capacity.' This is the max size of the array in bytes.</li>
+<li>A bool called 'alloc_failure.' This determines when the array has failed to allocate memory.</li>
 </ul>
 <p>When a dynamic array is initialized, its size is 0, its capacity starts out at 10, and its data is automatically allocated for you.</p>
 <dl class="section important"><dt>Important</dt><dd>Make sure you call <a class="el" href="#ab97f8e61e2754c1b7c9be9253de35e1b">dynas_free(&amp;dynamic_array)</a> when you are ready to free the dynamic array's memory. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00088">88</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">   88</span><span class="preprocessor">#define dynas_init(dynamic_array) \</span></div>
-<div class="line"><span class="lineno">   89</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">   90</span><span class="preprocessor">        (dynamic_array)-&gt;size = 0; \</span></div>
-<div class="line"><span class="lineno">   91</span><span class="preprocessor">        (dynamic_array)-&gt;capacity = 10; \</span></div>
-<div class="line"><span class="lineno">   92</span><span class="preprocessor">        (dynamic_array)-&gt;data = calloc((dynamic_array)-&gt;capacity, sizeof(*(dynamic_array)-&gt;data)); \</span></div>
-<div class="line"><span class="lineno">   93</span><span class="preprocessor">        if(!(dynamic_array)-&gt;data) \</span></div>
-<div class="line"><span class="lineno">   94</span><span class="preprocessor">        { \</span></div>
-<div class="line"><span class="lineno">   95</span><span class="preprocessor">            (dynamic_array)-&gt;alloc_failure = true; \</span></div>
-<div class="line"><span class="lineno">   96</span><span class="preprocessor">            (dynamic_array)-&gt;data = NULL; \</span></div>
-<div class="line"><span class="lineno">   97</span><span class="preprocessor">            (dynamic_array)-&gt;capacity = 0; \</span></div>
-<div class="line"><span class="lineno">   98</span><span class="preprocessor">            break; \</span></div>
-<div class="line"><span class="lineno">   99</span><span class="preprocessor">        } \</span></div>
-<div class="line"><span class="lineno">  100</span><span class="preprocessor">        (dynamic_array)-&gt;alloc_failure = false; \</span></div>
-<div class="line"><span class="lineno">  101</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00091">91</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">   91</span><span class="preprocessor">#define dynas_init(dynamic_array) \</span></div>
+<div class="line"><span class="lineno">   92</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">   93</span><span class="preprocessor">        (dynamic_array)-&gt;size = 0; \</span></div>
+<div class="line"><span class="lineno">   94</span><span class="preprocessor">        (dynamic_array)-&gt;capacity = 10; \</span></div>
+<div class="line"><span class="lineno">   95</span><span class="preprocessor">        (dynamic_array)-&gt;data = calloc((dynamic_array)-&gt;capacity, sizeof(*(dynamic_array)-&gt;data)); \</span></div>
+<div class="line"><span class="lineno">   96</span><span class="preprocessor">        if(!(dynamic_array)-&gt;data) \</span></div>
+<div class="line"><span class="lineno">   97</span><span class="preprocessor">        { \</span></div>
+<div class="line"><span class="lineno">   98</span><span class="preprocessor">            (dynamic_array)-&gt;alloc_failure = true; \</span></div>
+<div class="line"><span class="lineno">   99</span><span class="preprocessor">            (dynamic_array)-&gt;data = NULL; \</span></div>
+<div class="line"><span class="lineno">  100</span><span class="preprocessor">            (dynamic_array)-&gt;capacity = 0; \</span></div>
+<div class="line"><span class="lineno">  101</span><span class="preprocessor">            break; \</span></div>
+<div class="line"><span class="lineno">  102</span><span class="preprocessor">        } \</span></div>
+<div class="line"><span class="lineno">  103</span><span class="preprocessor">        (dynamic_array)-&gt;alloc_failure = false; \</span></div>
+<div class="line"><span class="lineno">  104</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -750,16 +854,16 @@ You can use this macro to append a value to the array if the given index is equa
 <dl class="section important"><dt>Important</dt><dd>The order of arguments should be: dynamic_array, index, item.</dd></dl>
 <p>For string arrays, use <a class="el" href="#a9972b18b3e4e60d138c607e32757ed51">dynas_insert_strarr(...)</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00239">239</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  239</span><span class="preprocessor">#define dynas_insert(dynamic_array, idx, item) \</span></div>
-<div class="line"><span class="lineno">  240</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  241</span><span class="preprocessor">        dynas_expand(dynamic_array); \</span></div>
-<div class="line"><span class="lineno">  242</span><span class="preprocessor">        if((dynamic_array)-&gt;alloc_failure) \</span></div>
-<div class="line"><span class="lineno">  243</span><span class="preprocessor">            break; \</span></div>
-<div class="line"><span class="lineno">  244</span><span class="preprocessor">        memmove((dynamic_array)-&gt;data + (idx) + 1, (dynamic_array)-&gt;data + (idx), ((dynamic_array)-&gt;size - (idx)) * sizeof(*(dynamic_array)-&gt;data)); \</span></div>
-<div class="line"><span class="lineno">  245</span><span class="preprocessor">        (dynamic_array)-&gt;data[(idx)] = (item); \</span></div>
-<div class="line"><span class="lineno">  246</span><span class="preprocessor">        (dynamic_array)-&gt;size++; \</span></div>
-<div class="line"><span class="lineno">  247</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00282">282</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  282</span><span class="preprocessor">#define dynas_insert(dynamic_array, idx, item) \</span></div>
+<div class="line"><span class="lineno">  283</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  284</span><span class="preprocessor">        dynas_expand(dynamic_array); \</span></div>
+<div class="line"><span class="lineno">  285</span><span class="preprocessor">        if((dynamic_array)-&gt;alloc_failure) \</span></div>
+<div class="line"><span class="lineno">  286</span><span class="preprocessor">            break; \</span></div>
+<div class="line"><span class="lineno">  287</span><span class="preprocessor">        memmove((dynamic_array)-&gt;data + (idx) + 1, (dynamic_array)-&gt;data + (idx), ((dynamic_array)-&gt;size - (idx)) * sizeof(*(dynamic_array)-&gt;data)); \</span></div>
+<div class="line"><span class="lineno">  288</span><span class="preprocessor">        (dynamic_array)-&gt;data[(idx)] = (item); \</span></div>
+<div class="line"><span class="lineno">  289</span><span class="preprocessor">        (dynamic_array)-&gt;size++; \</span></div>
+<div class="line"><span class="lineno">  290</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -804,22 +908,22 @@ You can use this macro to append a value to the array if the given index is equa
 <dl class="section note"><dt>Note</dt><dd>This macro expects a pointer to the dynamic array.</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#ae9c04cef161f478e7074984097e26407">dynas_insert(dynamic_array, idx, item)</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00257">257</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  257</span><span class="preprocessor">#define dynas_insert_strarr(dynamic_array, idx, str) \</span></div>
-<div class="line"><span class="lineno">  258</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  259</span><span class="preprocessor">        dynas_expand(dynamic_array); \</span></div>
-<div class="line"><span class="lineno">  260</span><span class="preprocessor">        if((dynamic_array)-&gt;alloc_failure) \</span></div>
-<div class="line"><span class="lineno">  261</span><span class="preprocessor">            break; \</span></div>
-<div class="line"><span class="lineno">  262</span><span class="preprocessor">        memmove((dynamic_array)-&gt;data + (idx) + 1, (dynamic_array)-&gt;data + (idx), ((dynamic_array)-&gt;size - (idx)) * sizeof(*(dynamic_array)-&gt;data)); \</span></div>
-<div class="line"><span class="lineno">  263</span><span class="preprocessor">        char *s = strdup(str); \</span></div>
-<div class="line"><span class="lineno">  264</span><span class="preprocessor">        if(!s) \</span></div>
-<div class="line"><span class="lineno">  265</span><span class="preprocessor">        { \</span></div>
-<div class="line"><span class="lineno">  266</span><span class="preprocessor">            (dynamic_array)-&gt;alloc_failure = true; \</span></div>
-<div class="line"><span class="lineno">  267</span><span class="preprocessor">            break; \</span></div>
-<div class="line"><span class="lineno">  268</span><span class="preprocessor">        } \</span></div>
-<div class="line"><span class="lineno">  269</span><span class="preprocessor">        (dynamic_array)-&gt;data[(idx)] = s; \</span></div>
-<div class="line"><span class="lineno">  270</span><span class="preprocessor">        (dynamic_array)-&gt;size++; \</span></div>
-<div class="line"><span class="lineno">  271</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00300">300</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  300</span><span class="preprocessor">#define dynas_insert_strarr(dynamic_array, idx, str) \</span></div>
+<div class="line"><span class="lineno">  301</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  302</span><span class="preprocessor">        dynas_expand(dynamic_array); \</span></div>
+<div class="line"><span class="lineno">  303</span><span class="preprocessor">        if((dynamic_array)-&gt;alloc_failure) \</span></div>
+<div class="line"><span class="lineno">  304</span><span class="preprocessor">            break; \</span></div>
+<div class="line"><span class="lineno">  305</span><span class="preprocessor">        memmove((dynamic_array)-&gt;data + (idx) + 1, (dynamic_array)-&gt;data + (idx), ((dynamic_array)-&gt;size - (idx)) * sizeof(*(dynamic_array)-&gt;data)); \</span></div>
+<div class="line"><span class="lineno">  306</span><span class="preprocessor">        char *s = strdup(str); \</span></div>
+<div class="line"><span class="lineno">  307</span><span class="preprocessor">        if(!s) \</span></div>
+<div class="line"><span class="lineno">  308</span><span class="preprocessor">        { \</span></div>
+<div class="line"><span class="lineno">  309</span><span class="preprocessor">            (dynamic_array)-&gt;alloc_failure = true; \</span></div>
+<div class="line"><span class="lineno">  310</span><span class="preprocessor">            break; \</span></div>
+<div class="line"><span class="lineno">  311</span><span class="preprocessor">        } \</span></div>
+<div class="line"><span class="lineno">  312</span><span class="preprocessor">        (dynamic_array)-&gt;data[(idx)] = s; \</span></div>
+<div class="line"><span class="lineno">  313</span><span class="preprocessor">        (dynamic_array)-&gt;size++; \</span></div>
+<div class="line"><span class="lineno">  314</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -850,12 +954,12 @@ You can use this macro to append a value to the array if the given index is equa
 <dd>
 This macro does not validate the size of the array or the index given, so make sure the index is valid for the given array, otherwise undefined behavior may occur. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00437">437</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  437</span><span class="preprocessor">#define dynas_remove_at(dynamic_array, idx) \</span></div>
-<div class="line"><span class="lineno">  438</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  439</span><span class="preprocessor">        memmove((dynamic_array)-&gt;data + (idx), (dynamic_array)-&gt;data + (idx) + 1, ((dynamic_array)-&gt;size - (idx) - 1) * sizeof(*(dynamic_array)-&gt;data)); \</span></div>
-<div class="line"><span class="lineno">  440</span><span class="preprocessor">        (dynamic_array)-&gt;size--; \</span></div>
-<div class="line"><span class="lineno">  441</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00480">480</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  480</span><span class="preprocessor">#define dynas_remove_at(dynamic_array, idx) \</span></div>
+<div class="line"><span class="lineno">  481</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  482</span><span class="preprocessor">        memmove((dynamic_array)-&gt;data + (idx), (dynamic_array)-&gt;data + (idx) + 1, ((dynamic_array)-&gt;size - (idx) - 1) * sizeof(*(dynamic_array)-&gt;data)); \</span></div>
+<div class="line"><span class="lineno">  483</span><span class="preprocessor">        (dynamic_array)-&gt;size--; \</span></div>
+<div class="line"><span class="lineno">  484</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -882,18 +986,18 @@ This macro does not validate the size of the array or the index given, so make s
 <div class="line">        memmove((dynamic_array)-&gt;data + (idx), (dynamic_array)-&gt;data + (idx) + 1, ((dynamic_array)-&gt;size - (idx) - 1) * <span class="keyword">sizeof</span>(*(dynamic_array)-&gt;data)); \</div>
 <div class="line">        (dynamic_array)-&gt;size--; \</div>
 <div class="line">    } <span class="keywordflow">while</span>(0)</div>
-<div class="ttc" id="adynamic__array__spellbook_8h_html_a3900d99fde403f4fca80bb88c46622ac"><div class="ttname"><a href="#a3900d99fde403f4fca80bb88c46622ac">dynas_get</a></div><div class="ttdeci">#define dynas_get(dynamic_array, idx)</div><div class="ttdef"><b>Definition</b> <a href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00145">dynamic_array_spellbook.h:145</a></div></div>
+<div class="ttc" id="adynamic__array__spellbook_8h_html_a3900d99fde403f4fca80bb88c46622ac"><div class="ttname"><a href="#a3900d99fde403f4fca80bb88c46622ac">dynas_get</a></div><div class="ttdeci">#define dynas_get(dynamic_array, idx)</div><div class="ttdef"><b>Definition</b> <a href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00148">dynamic_array_spellbook.h:148</a></div></div>
 </div><!-- fragment --><p>Removes a string from a dynamic array at a given index.</p>
 <dl class="section note"><dt>Note</dt><dd>This macro expects a pointer to the dynamic array.</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#a2b1846abd660d76b65fa3ff5e123ed45">dynas_remove_at(dynamic_array, idx)</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00450">450</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  450</span><span class="preprocessor">#define dynas_remove_at_strarr(dynamic_array, idx) \</span></div>
-<div class="line"><span class="lineno">  451</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  452</span><span class="preprocessor">        free(dynas_get(dynamic_array, idx)); \</span></div>
-<div class="line"><span class="lineno">  453</span><span class="preprocessor">        memmove((dynamic_array)-&gt;data + (idx), (dynamic_array)-&gt;data + (idx) + 1, ((dynamic_array)-&gt;size - (idx) - 1) * sizeof(*(dynamic_array)-&gt;data)); \</span></div>
-<div class="line"><span class="lineno">  454</span><span class="preprocessor">        (dynamic_array)-&gt;size--; \</span></div>
-<div class="line"><span class="lineno">  455</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00493">493</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  493</span><span class="preprocessor">#define dynas_remove_at_strarr(dynamic_array, idx) \</span></div>
+<div class="line"><span class="lineno">  494</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  495</span><span class="preprocessor">        free(dynas_get(dynamic_array, idx)); \</span></div>
+<div class="line"><span class="lineno">  496</span><span class="preprocessor">        memmove((dynamic_array)-&gt;data + (idx), (dynamic_array)-&gt;data + (idx) + 1, ((dynamic_array)-&gt;size - (idx) - 1) * sizeof(*(dynamic_array)-&gt;data)); \</span></div>
+<div class="line"><span class="lineno">  497</span><span class="preprocessor">        (dynamic_array)-&gt;size--; \</span></div>
+<div class="line"><span class="lineno">  498</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -924,12 +1028,12 @@ This macro does not validate the size of the array or the index given, so make s
 <dd>
 This macro will search for a matching value in the array, and will remove the item if it's found. Due to this, this macro will only ever remove the first occurrence of the given value. To see whether or not the item was removed, use <a class="el" href="#a702ec31ef35606b2b6cfcd8a0a748dfb">dynas_remove_item_result(...)</a>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00526">526</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  526</span><span class="preprocessor">#define dynas_remove_item(dynamic_array, item) \</span></div>
-<div class="line"><span class="lineno">  527</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  528</span><span class="preprocessor">        int dynas_item_dx = -1; \</span></div>
-<div class="line"><span class="lineno">  529</span><span class="preprocessor">        dynas_remove_item_result(dynamic_array, item, dynas_item_idx); \</span></div>
-<div class="line"><span class="lineno">  530</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00569">569</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  569</span><span class="preprocessor">#define dynas_remove_item(dynamic_array, item) \</span></div>
+<div class="line"><span class="lineno">  570</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  571</span><span class="preprocessor">        int dynas_item_dx = -1; \</span></div>
+<div class="line"><span class="lineno">  572</span><span class="preprocessor">        dynas_remove_item_result(dynamic_array, item, dynas_item_idx); \</span></div>
+<div class="line"><span class="lineno">  573</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -970,17 +1074,17 @@ This macro will search for a matching value in the array, and will remove the it
 <dd>
 This macro will search for a matching value in the array, and will remove the item if it's found. Due to this, this macro will only ever remove the first occurrence of the given value. The 3rd argument should be a signed integer value indicating whether or not the item was found in the array and removed. If 'result' is -1, the item was not found, and therefore not removed. If 'result' is not -1, it will be equal to the index the item was found at before it was removed. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00474">474</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  474</span><span class="preprocessor">#define dynas_remove_item_result(dynamic_array, item, result) \</span></div>
-<div class="line"><span class="lineno">  475</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  476</span><span class="preprocessor">        int dynas_item_idx = -1; \</span></div>
-<div class="line"><span class="lineno">  477</span><span class="preprocessor">        dynas_find_item(dynamic_array, item, dynas_item_idx); \</span></div>
-<div class="line"><span class="lineno">  478</span><span class="preprocessor">        if(dynas_item_idx != -1) \</span></div>
-<div class="line"><span class="lineno">  479</span><span class="preprocessor">        { \</span></div>
-<div class="line"><span class="lineno">  480</span><span class="preprocessor">            dynas_remove_at(dynamic_array, dynas_item_idx); \</span></div>
-<div class="line"><span class="lineno">  481</span><span class="preprocessor">        } \</span></div>
-<div class="line"><span class="lineno">  482</span><span class="preprocessor">        (result) = dynas_item_idx; \</span></div>
-<div class="line"><span class="lineno">  483</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00517">517</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  517</span><span class="preprocessor">#define dynas_remove_item_result(dynamic_array, item, result) \</span></div>
+<div class="line"><span class="lineno">  518</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  519</span><span class="preprocessor">        int dynas_item_idx = -1; \</span></div>
+<div class="line"><span class="lineno">  520</span><span class="preprocessor">        dynas_find_item(dynamic_array, item, dynas_item_idx); \</span></div>
+<div class="line"><span class="lineno">  521</span><span class="preprocessor">        if(dynas_item_idx != -1) \</span></div>
+<div class="line"><span class="lineno">  522</span><span class="preprocessor">        { \</span></div>
+<div class="line"><span class="lineno">  523</span><span class="preprocessor">            dynas_remove_at(dynamic_array, dynas_item_idx); \</span></div>
+<div class="line"><span class="lineno">  524</span><span class="preprocessor">        } \</span></div>
+<div class="line"><span class="lineno">  525</span><span class="preprocessor">        (result) = dynas_item_idx; \</span></div>
+<div class="line"><span class="lineno">  526</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1011,12 +1115,12 @@ This macro will search for a matching value in the array, and will remove the it
 <dd>
 This macro will search for a matching string in the array, and will remove the string if it's found. Due to this, this macro will only ever remove the first occurrence of the given string. To see whether or not the string was removed, use <a class="el" href="#ae71bd2bdcc38a42b35e53545ba40297c">dynas_remove_strarr_result(...)</a>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00545">545</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  545</span><span class="preprocessor">#define dynas_remove_strarr(dynamic_array, str) \</span></div>
-<div class="line"><span class="lineno">  546</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  547</span><span class="preprocessor">        int dynas_item_dx = -1; \</span></div>
-<div class="line"><span class="lineno">  548</span><span class="preprocessor">        dynas_remove_strarr_result(dynamic_array, str, dynas_item_idx); \</span></div>
-<div class="line"><span class="lineno">  549</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00588">588</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  588</span><span class="preprocessor">#define dynas_remove_strarr(dynamic_array, str) \</span></div>
+<div class="line"><span class="lineno">  589</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  590</span><span class="preprocessor">        int dynas_item_dx = -1; \</span></div>
+<div class="line"><span class="lineno">  591</span><span class="preprocessor">        dynas_remove_strarr_result(dynamic_array, str, dynas_item_idx); \</span></div>
+<div class="line"><span class="lineno">  592</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1057,17 +1161,17 @@ This macro will search for a matching string in the array, and will remove the s
 <dd>
 This macro will search for a matching string in the array, and will remove thestring if it's found. Due to this, this macro will only ever remove the first occurrence of the given string. The 3rd argument should be a signed integer value indicating whether or not the string was found in the array and removed. If 'result' is -1, the string was not found, and therefore not removed. If 'result' is not -1, it will be equal to the index the string was found at before it was removed. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00502">502</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  502</span><span class="preprocessor">#define dynas_remove_strarr_result(dynamic_array, str, result) \</span></div>
-<div class="line"><span class="lineno">  503</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  504</span><span class="preprocessor">        int dynas_item_idx = -1; \</span></div>
-<div class="line"><span class="lineno">  505</span><span class="preprocessor">        dynas_find_strarr(dynamic_array, str, dynas_item_idx); \</span></div>
-<div class="line"><span class="lineno">  506</span><span class="preprocessor">        if(dynas_item_idx != -1) \</span></div>
-<div class="line"><span class="lineno">  507</span><span class="preprocessor">        { \</span></div>
-<div class="line"><span class="lineno">  508</span><span class="preprocessor">            dynas_remove_at(dynamic_array, dynas_item_idx); \</span></div>
-<div class="line"><span class="lineno">  509</span><span class="preprocessor">        } \</span></div>
-<div class="line"><span class="lineno">  510</span><span class="preprocessor">        (result) = dynas_item_idx; \</span></div>
-<div class="line"><span class="lineno">  511</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00545">545</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  545</span><span class="preprocessor">#define dynas_remove_strarr_result(dynamic_array, str, result) \</span></div>
+<div class="line"><span class="lineno">  546</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  547</span><span class="preprocessor">        int dynas_item_idx = -1; \</span></div>
+<div class="line"><span class="lineno">  548</span><span class="preprocessor">        dynas_find_strarr(dynamic_array, str, dynas_item_idx); \</span></div>
+<div class="line"><span class="lineno">  549</span><span class="preprocessor">        if(dynas_item_idx != -1) \</span></div>
+<div class="line"><span class="lineno">  550</span><span class="preprocessor">        { \</span></div>
+<div class="line"><span class="lineno">  551</span><span class="preprocessor">            dynas_remove_at(dynamic_array, dynas_item_idx); \</span></div>
+<div class="line"><span class="lineno">  552</span><span class="preprocessor">        } \</span></div>
+<div class="line"><span class="lineno">  553</span><span class="preprocessor">        (result) = dynas_item_idx; \</span></div>
+<div class="line"><span class="lineno">  554</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1103,12 +1207,12 @@ This macro will search for a matching string in the array, and will remove thest
 <dd>
 This macro does not validate the size of the array or the index given, so make sure the index is valid for the given array, otherwise undefined behavior may occur. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00320">320</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  320</span><span class="preprocessor">#define dynas_replace_at(dynamic_array, idx, item) \</span></div>
-<div class="line"><span class="lineno">  321</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  322</span><span class="preprocessor">        dynas_remove_at(dynamic_array, idx); \</span></div>
-<div class="line"><span class="lineno">  323</span><span class="preprocessor">        dynas_insert(dynamic_array, idx, item); \</span></div>
-<div class="line"><span class="lineno">  324</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00363">363</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  363</span><span class="preprocessor">#define dynas_replace_at(dynamic_array, idx, item) \</span></div>
+<div class="line"><span class="lineno">  364</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  365</span><span class="preprocessor">        dynas_remove_at(dynamic_array, idx); \</span></div>
+<div class="line"><span class="lineno">  366</span><span class="preprocessor">        dynas_insert(dynamic_array, idx, item); \</span></div>
+<div class="line"><span class="lineno">  367</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1143,12 +1247,12 @@ This macro does not validate the size of the array or the index given, so make s
 <dl class="section note"><dt>Note</dt><dd>This macro expects a pointer to the dynamic array.</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#a3066350a5ddae1c6301d536567cb734e">dynas_replace_at(dynamic_array, idx, item)</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00333">333</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  333</span><span class="preprocessor">#define dynas_replace_at_strarr(dynamic_array, idx, str) \</span></div>
-<div class="line"><span class="lineno">  334</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  335</span><span class="preprocessor">        dynas_remove_at_strarr(dynamic_array, idx); \</span></div>
-<div class="line"><span class="lineno">  336</span><span class="preprocessor">        dynas_insert_strarr(dynamic_array, idx, str); \</span></div>
-<div class="line"><span class="lineno">  337</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00376">376</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  376</span><span class="preprocessor">#define dynas_replace_at_strarr(dynamic_array, idx, str) \</span></div>
+<div class="line"><span class="lineno">  377</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  378</span><span class="preprocessor">        dynas_remove_at_strarr(dynamic_array, idx); \</span></div>
+<div class="line"><span class="lineno">  379</span><span class="preprocessor">        dynas_insert_strarr(dynamic_array, idx, str); \</span></div>
+<div class="line"><span class="lineno">  380</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1184,12 +1288,12 @@ This macro does not validate the size of the array or the index given, so make s
 <dd>
 This macro will search for a matching value in the array, and will replace the item with the replace value if it's found. Due to this, this macro will only ever replace the first occurrence of the given value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00404">404</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  404</span><span class="preprocessor">#define dynas_replace_item(dynamic_array, target_item, new_item) \</span></div>
-<div class="line"><span class="lineno">  405</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  406</span><span class="preprocessor">        int dynas_item_idx = -1; \</span></div>
-<div class="line"><span class="lineno">  407</span><span class="preprocessor">        dynas_replace_item_result(dynamic_array, target_item, new_item, dynas_item_idx); \</span></div>
-<div class="line"><span class="lineno">  408</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00447">447</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  447</span><span class="preprocessor">#define dynas_replace_item(dynamic_array, target_item, new_item) \</span></div>
+<div class="line"><span class="lineno">  448</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  449</span><span class="preprocessor">        int dynas_item_idx = -1; \</span></div>
+<div class="line"><span class="lineno">  450</span><span class="preprocessor">        dynas_replace_item_result(dynamic_array, target_item, new_item, dynas_item_idx); \</span></div>
+<div class="line"><span class="lineno">  451</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1235,17 +1339,17 @@ This macro will search for a matching value in the array, and will replace the i
 <dd>
 This macro will search for a matching value in the array, and will replace the item with the replace value if it's found. Due to this, this macro will only ever replace the first occurrence of the given value. The 3rd argument should be a signed integer value indicating whether or not the item was found in the array and replaced. If 'result' is -1, the item was not found, and therefore not replaced. If 'result' is not -1, it will be equal to the index the item was found at. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00355">355</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  355</span><span class="preprocessor">#define dynas_replace_item_result(dynamic_array, target_item, new_item, result) \</span></div>
-<div class="line"><span class="lineno">  356</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  357</span><span class="preprocessor">        int dynas_item_idx = -1; \</span></div>
-<div class="line"><span class="lineno">  358</span><span class="preprocessor">        dynas_find_item(dynamic_array, target_item, dynas_item_idx); \</span></div>
-<div class="line"><span class="lineno">  359</span><span class="preprocessor">        if(dynas_item_idx != -1) \</span></div>
-<div class="line"><span class="lineno">  360</span><span class="preprocessor">        { \</span></div>
-<div class="line"><span class="lineno">  361</span><span class="preprocessor">            dynas_replace_at(dynamic_array, dynas_item_idx, new_item); \</span></div>
-<div class="line"><span class="lineno">  362</span><span class="preprocessor">        } \</span></div>
-<div class="line"><span class="lineno">  363</span><span class="preprocessor">        (result) = dynas_item_idx; \</span></div>
-<div class="line"><span class="lineno">  364</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00398">398</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  398</span><span class="preprocessor">#define dynas_replace_item_result(dynamic_array, target_item, new_item, result) \</span></div>
+<div class="line"><span class="lineno">  399</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  400</span><span class="preprocessor">        int dynas_item_idx = -1; \</span></div>
+<div class="line"><span class="lineno">  401</span><span class="preprocessor">        dynas_find_item(dynamic_array, target_item, dynas_item_idx); \</span></div>
+<div class="line"><span class="lineno">  402</span><span class="preprocessor">        if(dynas_item_idx != -1) \</span></div>
+<div class="line"><span class="lineno">  403</span><span class="preprocessor">        { \</span></div>
+<div class="line"><span class="lineno">  404</span><span class="preprocessor">            dynas_replace_at(dynamic_array, dynas_item_idx, new_item); \</span></div>
+<div class="line"><span class="lineno">  405</span><span class="preprocessor">        } \</span></div>
+<div class="line"><span class="lineno">  406</span><span class="preprocessor">        (result) = dynas_item_idx; \</span></div>
+<div class="line"><span class="lineno">  407</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1281,12 +1385,12 @@ This macro will search for a matching value in the array, and will replace the i
 <dd>
 This macro will search for a matching string in the array, and will replace the string with the replace string if it's found. Due to this, this macro will only ever replace the first occurrence of the given string. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00421">421</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  421</span><span class="preprocessor">#define dynas_replace_strarr(dynamic_array, target_str, new_str) \</span></div>
-<div class="line"><span class="lineno">  422</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  423</span><span class="preprocessor">        int dynas_item_idx = -1; \</span></div>
-<div class="line"><span class="lineno">  424</span><span class="preprocessor">        dynas_replace_strarr_result(dynamic_array, target_str, new_str, dynas_item_idx); \</span></div>
-<div class="line"><span class="lineno">  425</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00464">464</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  464</span><span class="preprocessor">#define dynas_replace_strarr(dynamic_array, target_str, new_str) \</span></div>
+<div class="line"><span class="lineno">  465</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  466</span><span class="preprocessor">        int dynas_item_idx = -1; \</span></div>
+<div class="line"><span class="lineno">  467</span><span class="preprocessor">        dynas_replace_strarr_result(dynamic_array, target_str, new_str, dynas_item_idx); \</span></div>
+<div class="line"><span class="lineno">  468</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1332,17 +1436,17 @@ This macro will search for a matching string in the array, and will replace the 
 <dd>
 This macro will search for a matching string in the array, and will replace the string with the replace string if it's found. Due to this, this macro will only ever replace the first occurrence of the given string. The 3rd argument should be a signed integer value indicating whether or not the string was found in the array and replaced. If 'result' is -1, the string was not found, and therefore not replaced. If 'result' is not -1, it will be equal to the index the string was found at. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00382">382</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  382</span><span class="preprocessor">#define dynas_replace_strarr_result(dynamic_array, target_str, new_str, result) \</span></div>
-<div class="line"><span class="lineno">  383</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  384</span><span class="preprocessor">        int dynas_item_idx = -1; \</span></div>
-<div class="line"><span class="lineno">  385</span><span class="preprocessor">        dynas_find_strarr(dynamic_array, target_str, dynas_item_idx); \</span></div>
-<div class="line"><span class="lineno">  386</span><span class="preprocessor">        if(dynas_item_idx != -1) \</span></div>
-<div class="line"><span class="lineno">  387</span><span class="preprocessor">        { \</span></div>
-<div class="line"><span class="lineno">  388</span><span class="preprocessor">            dynas_replace_at_strarr(dynamic_array, dynas_item_idx, new_str); \</span></div>
-<div class="line"><span class="lineno">  389</span><span class="preprocessor">        } \</span></div>
-<div class="line"><span class="lineno">  390</span><span class="preprocessor">        (result) = dynas_item_idx; \</span></div>
-<div class="line"><span class="lineno">  391</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00425">425</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  425</span><span class="preprocessor">#define dynas_replace_strarr_result(dynamic_array, target_str, new_str, result) \</span></div>
+<div class="line"><span class="lineno">  426</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  427</span><span class="preprocessor">        int dynas_item_idx = -1; \</span></div>
+<div class="line"><span class="lineno">  428</span><span class="preprocessor">        dynas_find_strarr(dynamic_array, target_str, dynas_item_idx); \</span></div>
+<div class="line"><span class="lineno">  429</span><span class="preprocessor">        if(dynas_item_idx != -1) \</span></div>
+<div class="line"><span class="lineno">  430</span><span class="preprocessor">        { \</span></div>
+<div class="line"><span class="lineno">  431</span><span class="preprocessor">            dynas_replace_at_strarr(dynamic_array, dynas_item_idx, new_str); \</span></div>
+<div class="line"><span class="lineno">  432</span><span class="preprocessor">        } \</span></div>
+<div class="line"><span class="lineno">  433</span><span class="preprocessor">        (result) = dynas_item_idx; \</span></div>
+<div class="line"><span class="lineno">  434</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1378,11 +1482,11 @@ This macro will search for a matching string in the array, and will replace the 
 This macro does not validate the size of the array or the index given, so make sure the index is valid for the given array, otherwise undefined behavior may occur.</dd></dl>
 <dl class="section important"><dt>Important</dt><dd>The order of arguments should be: dynamic_array, index, item. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00286">286</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  286</span><span class="preprocessor">#define dynas_set(dynamic_array, idx, item) \</span></div>
-<div class="line"><span class="lineno">  287</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  288</span><span class="preprocessor">        (dynamic_array)-&gt;data[(idx)] = (item); \</span></div>
-<div class="line"><span class="lineno">  289</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00329">329</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  329</span><span class="preprocessor">#define dynas_set(dynamic_array, idx, item) \</span></div>
+<div class="line"><span class="lineno">  330</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  331</span><span class="preprocessor">        (dynamic_array)-&gt;data[(idx)] = (item); \</span></div>
+<div class="line"><span class="lineno">  332</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1423,19 +1527,42 @@ This macro does not validate the size of the array or the index given, so make s
 <dl class="section note"><dt>Note</dt><dd>This macro expects a pointer to the dynamic array.</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="#a40887f30647afe60591ffd1cac604663">dynas_set(dynamic_array, idx, item)</a> </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00298">298</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  298</span><span class="preprocessor">#define dynas_set_strarr(dynamic_array, idx, str) \</span></div>
-<div class="line"><span class="lineno">  299</span><span class="preprocessor">    do { \</span></div>
-<div class="line"><span class="lineno">  300</span><span class="preprocessor">        dynas_remove_strarr(dynamic_array, str); \</span></div>
-<div class="line"><span class="lineno">  301</span><span class="preprocessor">        char *s = strdup(str); \</span></div>
-<div class="line"><span class="lineno">  302</span><span class="preprocessor">        if(!s) \</span></div>
-<div class="line"><span class="lineno">  303</span><span class="preprocessor">        { \</span></div>
-<div class="line"><span class="lineno">  304</span><span class="preprocessor">            (dynamic_array)-&gt;alloc_failure = true; \</span></div>
-<div class="line"><span class="lineno">  305</span><span class="preprocessor">            break; \</span></div>
-<div class="line"><span class="lineno">  306</span><span class="preprocessor">        } \</span></div>
-<div class="line"><span class="lineno">  307</span><span class="preprocessor">        (dynamic_array)-&gt;data[(idx)] = s; \</span></div>
-<div class="line"><span class="lineno">  308</span><span class="preprocessor">    } while(0)</span></div>
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00341">341</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  341</span><span class="preprocessor">#define dynas_set_strarr(dynamic_array, idx, str) \</span></div>
+<div class="line"><span class="lineno">  342</span><span class="preprocessor">    do { \</span></div>
+<div class="line"><span class="lineno">  343</span><span class="preprocessor">        dynas_remove_strarr(dynamic_array, str); \</span></div>
+<div class="line"><span class="lineno">  344</span><span class="preprocessor">        char *s = strdup(str); \</span></div>
+<div class="line"><span class="lineno">  345</span><span class="preprocessor">        if(!s) \</span></div>
+<div class="line"><span class="lineno">  346</span><span class="preprocessor">        { \</span></div>
+<div class="line"><span class="lineno">  347</span><span class="preprocessor">            (dynamic_array)-&gt;alloc_failure = true; \</span></div>
+<div class="line"><span class="lineno">  348</span><span class="preprocessor">            break; \</span></div>
+<div class="line"><span class="lineno">  349</span><span class="preprocessor">        } \</span></div>
+<div class="line"><span class="lineno">  350</span><span class="preprocessor">        (dynamic_array)-&gt;data[(idx)] = s; \</span></div>
+<div class="line"><span class="lineno">  351</span><span class="preprocessor">    } while(0)</span></div>
 </div><!-- fragment -->
+</div>
+</div>
+<a id="ae3e023fcc2903e188c6f0badf7d9e0ca" name="ae3e023fcc2903e188c6f0badf7d9e0ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3e023fcc2903e188c6f0badf7d9e0ca">&#9670;&#160;</a></span>dynas_strlen</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define dynas_strlen</td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>dynamic_array</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">strlen((dynamic_array)-&gt;data)</div>
+</div><!-- fragment --><p>Obtains the length of a char array (string).</p>
+<dl class="section note"><dt>Note</dt><dd>This macro expects a pointer to a <a class="el" href="../../d6/de7/structdynas__char__arr.html">dynas_char_arr</a> or a similar string-like structure.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="../../d6/de7/structdynas__char__arr.html">dynas_char_arr</a> </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html#l00711">711</a> of file <a class="el" href="../../d7/da1/dynamic__array__spellbook_8h_source.html">dynamic_array_spellbook.h</a>.</p>
+
 </div>
 </div>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
